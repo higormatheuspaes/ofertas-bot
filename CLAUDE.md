@@ -1,3 +1,30 @@
+# Ofertas Bot
+
+Busca ofertas de hardware/periféricos no Mercado Livre, gera o link de afiliado do dono e posta no canal do Telegram @ofertashmp. 100% automático (sem aprovação manual).
+
+## Regras
+- Nunca colocar `Co-Authored-By` nem qualquer menção ao Claude em commits ou PRs.
+- Push vai para a conta pessoal: remote `git@github.com-pessoal:higormatheuspaes/ofertas-bot.git`.
+- Segredos (tokens, client secret) só no `.env`, nunca no chat nem no git.
+
+## Onde paramos (atualize ao fim de cada sessão)
+Feito:
+- [x] Projeto Laravel 13 + SQLite
+- [x] `App\Services\Telegram\TelegramClient` (`sendMessage`, `sendPhoto` com HTML) + comando `php artisan telegram:teste` (routes/console.php) + testes
+- [x] Bot @ofertas_hmp_bot é admin do canal @ofertashmp (ID `-1005690171331`); envio de texto e foto testado
+
+Pendente (do dono):
+- [ ] Revogar o token antigo no @BotFather (vazou no chat) e pôr o novo em `TELEGRAM_BOT_TOKEN`
+- [ ] Criar app em developers.mercadolivre.com.br e preencher `ML_CLIENT_ID` / `ML_CLIENT_SECRET` no `.env`
+- [ ] Gerar um link de afiliado de exemplo no painel de afiliados do ML
+
+Próximas etapas:
+1. Cliente do ML. `/sites/MLB/search` responde 403 para apps comuns desde ~abr/2025. Testar `/products/search` com token `client_credentials` e ver se devolve preço original/desconto. Se não devolver, decidir outra fonte com o dono.
+2. ML não tem API de link de afiliado: montar o link a partir do formato do link de exemplo.
+3. Filtro (desconto mínimo, faixa de preço, categorias de informática) + tabela de ofertas postadas para não repetir.
+4. Post com foto: preço antigo riscado, preço novo, % e link.
+5. Agendar no scheduler (ex.: a cada 30 min, limite de posts por hora).
+
 <laravel-boost-guidelines>
 # Laravel Application
 
